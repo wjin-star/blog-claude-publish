@@ -16,35 +16,74 @@ This is a Claude Code project that connects to the Monte Carlo WordPress site vi
 
 Download and install Claude Code from [claude.ai/download](https://claude.ai/download). Sign in with your Monte Carlo Claude for Teams account.
 
-### 2. Clone the repository
+### 2. Download the project files
 
-```bash
+You'll use the **Terminal** app (built into every Mac) to download the project. Don't worry — you only need to run two short commands and you won't need to understand them in depth.
+
+**Open Terminal:**
+- Press **Command + Space** to open Spotlight search
+- Type `Terminal` and press **Enter**
+- A window with a black or white background and a blinking cursor will open — that's the Terminal
+
+**Run these two commands** (copy and paste each line, then press **Enter** after each one):
+
+```
 git clone https://github.com/wjin-star/blog-claude-publish.git
+```
+
+```
 cd blog-claude-publish
 ```
 
+What this does: the first command downloads the project folder to your computer (into your home folder by default). The second command navigates into that folder. You'll use this same Terminal window for step 3.
+
+> If you see an error that says `git: command not found`, you need to install Git first. Go to [git-scm.com/download/mac](https://git-scm.com/download/mac) and follow the installer, then come back and repeat the two commands above.
+
 ### 3. Set up your credentials
 
-```bash
+The project needs your personal WordPress login details to post on your behalf. These are stored in a private file called `.env` that lives only on your computer and is never shared.
+
+**Step 3a — Create your credentials file**
+
+In the same Terminal window from step 2, run:
+
+```
 cp .env.template .env
 ```
 
-Open `.env` and fill in your personal WordPress credentials:
+This creates your private credentials file from a template.
+
+**Step 3b — Open the file to edit it**
+
+```
+open -e .env
+```
+
+This opens the `.env` file in TextEdit. You'll see three lines that look like this:
 
 ```
 WP_URL=https://montecarlodata.com
-WP_USERNAME=your-wp-username
-WP_APP_PASSWORD=your-app-password
+WP_USERNAME=
+WP_APP_PASSWORD=
 ```
 
-**How to get your WordPress Application Password:**
-1. Log in to [montecarlodata.com/wp-admin](https://www.montecarlodata.com/wp-admin)
-2. Go to **Users → Profile**
-3. Scroll down to **Application Passwords**
-4. Enter a name (e.g. "Claude Agent") and click **Add New Application Password**
-5. Copy the generated password into your `.env` file
+Fill in your WordPress username after `WP_USERNAME=` and your application password after `WP_APP_PASSWORD=` (you'll get this in the next step). Leave `WP_URL` as-is.
 
-> Your `.env` file is excluded from git and will never be committed. Keep your app password private.
+**Step 3c — Get your WordPress Application Password**
+
+An Application Password is a special password just for Claude — it's separate from your regular WordPress login password.
+
+1. Log in to [montecarlodata.com/wp-admin](https://www.montecarlodata.com/wp-admin)
+2. Click your name in the top-right corner, then click **Edit Profile**
+3. Scroll all the way down to the **Application Passwords** section
+4. In the "New Application Password Name" field, type `Claude Agent`
+5. Click **Add New Application Password**
+6. WordPress will show you a password like `xxxx xxxx xxxx xxxx xxxx xxxx` — **copy it immediately** (it won't be shown again)
+7. Paste it after `WP_APP_PASSWORD=` in your `.env` file in TextEdit
+
+Save the TextEdit file (**Command + S**) and close it.
+
+> Your `.env` file is excluded from the shared repository and will never be uploaded to GitHub. Your credentials stay on your machine only.
 
 ### 4. Open the project in Claude Code
 
@@ -113,13 +152,19 @@ Returns the latest published posts with their IDs and URLs.
 
 ## Keeping Your Instructions Up to Date
 
-When Wayne updates `CLAUDE.md` with new instructions or patterns, pull the latest before your session:
+When Wayne updates the agent instructions, you'll need to pull the latest version before your session. This takes 10 seconds.
 
-```bash
-git pull
-```
+1. Open **Terminal** (Command + Space, type Terminal, press Enter)
+2. Navigate to the project folder:
+   ```
+   cd blog-claude-publish
+   ```
+3. Download the latest instructions:
+   ```
+   git pull
+   ```
 
-This ensures you're always using the current agent behavior.
+That's it. The next time you open the folder in Claude Code, it will use the updated instructions automatically.
 
 ---
 
